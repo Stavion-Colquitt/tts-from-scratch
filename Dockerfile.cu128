@@ -1,0 +1,12 @@
+﻿# TTS from scratch (LM-style "no pretrained weights"): Piper's VITS training code (OHF-Voice/piper1-gpl, GPL-3.0),
+# pinned to one commit, on PyTorch 2.7.1 + CUDA 12.8 (Nov 18: needed for the RTX 5070 / Blackwell sm_120). The trained voice exports to ONNX and runs with Piper on the Pi 5.
+FROM pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime
+ENV DEBIAN_FRONTEND=noninteractive PIP_NO_CACHE_DIR=1
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake ninja-build git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+ARG PIPER_COMMIT=6565650f47648de2fb053f622544e46e32c9d0e7
+RUN git clone https://github.com/OHF-Voice/piper1-gpl /piper && cd /piper && git checkout $PIPER_COMMIT
+WORKDIR /piper
+RUN pip install scikit-build && pip install -e '.[train]' && ./build_monotonic_align.sh && python setup.py build_ext --inplace
+WORKDIR /work
+

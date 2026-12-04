@@ -1,0 +1,12 @@
+# Model weights live on Hugging Face, not in git
+*.onnx
+*.ckpt
+*.pt
+
+# Training output
+lightning_logs/
+ckpt_backup/
+export_final/
+train.log
+run_tts.log
+*.log

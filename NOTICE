@@ -1,0 +1,31 @@
+Third-party components used by this project
+===========================================
+
+1. Piper / piper1-gpl (training code and runtime)
+   https://github.com/OHF-Voice/piper1-gpl
+   Pinned in Dockerfile.cu128 to commit 6565650f47648de2fb053f622544e46e32c9d0e7.
+   License: GNU General Public License v3.0 (the repository ships COPYING, GPL-3.0).
+   The trained model weights in this project are distributed under GPL-3.0 for that reason.
+
+2. piper-tts (Python inference package, installed with `pip install piper-tts`)
+   License: GPL-3.0-or-later.
+
+3. espeak-ng
+   https://github.com/espeak-ng/espeak-ng
+   Used for grapheme to phoneme conversion, voice `en-us`; compiled into the training image (1.52.0).
+   License: GNU General Public License v3.0 or later.
+
+4. LJSpeech 1.1
+   https://keithito.com/LJ-Speech-Dataset/
+   Public domain, released by Keith Ito and Linda Johnson. Single female speaker, English, 22,050 Hz.
+   The training data here is a fixed ~8 hour subset of it (5,287 clips); the audio itself is not
+   redistributed in this repository or in the model repository.
+
+5. PyTorch (base image pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime)
+   License: BSD-style (BSD 3-Clause).
+
+6. ONNX Runtime and onnx (used for inference and export)
+   License: MIT.
+
+7. UTMOS (the automatic MOS predictor behind the `val_mos` metric logged by Piper)
+   Used as a training metric only. The number it produces is a proxy, not a human listening test.
